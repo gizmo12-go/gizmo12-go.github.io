@@ -249,17 +249,6 @@ mark { background: linear-gradient(transparent 58%, var(--lime) 58%); color: inh
 .doc-cta .btn-white { background: var(--plum); color: var(--white); box-shadow: 5px 5px 0 var(--deep); }
 @media (max-width: 56rem) { .cs-hero, .cs-hero.compact { grid-template-columns: 1fr; } .cs-hero.compact .cs-media { max-width: 26rem; } }
 
-/* Results at a glance */
-.glance { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
-.glance-title { margin: 0 0 1.1rem; font: 700 1.05rem var(--display); color: var(--deep); }
-.glance-title::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.55rem; border-radius: 50%; background: var(--coral); vertical-align: 0.1em; }
-.glance-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.1rem; }
-.glance-list li { background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.2rem 1.3rem 1.3rem; box-shadow: var(--shadow-plum); }
-.glance-list li:nth-child(odd) { background: var(--lime-soft); }
-.g-num { display: block; font: 800 clamp(1.8rem, 1.4rem + 1.2vw, 2.5rem)/1.05 var(--display); color: var(--plum); letter-spacing: -0.02em; white-space: nowrap; }
-.g-lbl { display: block; margin-top: 0.45rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
-.g-note { display: block; margin-top: 0.2rem; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
-
 /* ---------- Case study body ---------- */
 .overview-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3rem); align-items: start; }
 .prose { max-width: 70ch; }
