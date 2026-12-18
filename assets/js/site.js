@@ -56,4 +56,19 @@
     }, { threshold: 0.6 });
     counters.forEach(function (c) { co.observe(c); });
   }
+
+  // Click-to-play YouTube. Without JavaScript the link opens the video on YouTube.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".yt-lite");
+    if (!a) return;
+    e.preventDefault();
+    var f = document.createElement("iframe");
+    f.src = a.getAttribute("data-embed");
+    f.title = a.getAttribute("data-title") || "Video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    a.replaceWith(f);
+    f.focus();
+  });
 })();

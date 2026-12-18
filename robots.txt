@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-SITE.pages.dev/sitemap.xml
+Sitemap: https://fascinating-figolla-d196d9.netlify.app/sitemap.xml

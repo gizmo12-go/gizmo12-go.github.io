@@ -7,8 +7,3 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
-
-# Course exports (Storyline, Rise) need inline scripts, so the site policy is removed for this folder only.
-/samples/courses/*
-  ! Content-Security-Policy
-  Content-Security-Policy: frame-ancestors 'self'
