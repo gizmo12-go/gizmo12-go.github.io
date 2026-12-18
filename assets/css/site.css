@@ -414,3 +414,10 @@ img.zoomable:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px
 @media (prefers-reduced-motion: reduce) { .cap, .role-toggle::after { transition: none; } .cap:hover { transform: none; } }
 
 .lightbox-close:hover { background: var(--white) !important; }
+
+/* Role line and design document call-to-action */
+.role-line { margin: 0 0 0.25rem !important; font-size: 1.02rem; color: var(--white) !important; }
+.role-line span { display: inline-block; margin-right: 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); }
+.cs-hero.compact .role-line { margin-top: 0.9rem !important; }
+.doc-cta { margin: 1.5rem 0 0.25rem !important; }
+.cs-media .quick { font-size: 0.8rem; }
