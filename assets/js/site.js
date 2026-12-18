@@ -71,4 +71,46 @@
     a.replaceWith(f);
     f.focus();
   });
+
+  // Click-to-enlarge for screenshots and diagrams on case study and sample pages.
+  var zoomables = document.querySelectorAll(".cs-media img, .prose img, .gallery img, .course-thumb img");
+  if (zoomables.length && typeof HTMLDialogElement === "function") {
+    var dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.setAttribute("aria-label", "Enlarged image");
+    dlg.innerHTML = '<button class="lightbox-close" type="button">Close</button><img alt=""><p></p>';
+    document.body.appendChild(dlg);
+    var big = dlg.querySelector("img"), cap = dlg.querySelector("p"), opener = null;
+    var close = function () { dlg.close(); };
+    dlg.querySelector(".lightbox-close").addEventListener("click", close);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", function () { big.removeAttribute("src"); if (opener) opener.focus(); });
+    var open = function (img, from) {
+      opener = from || img;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt || "";
+      cap.textContent = img.alt || "";
+      cap.hidden = !img.alt;
+      dlg.showModal();
+    };
+    Array.prototype.forEach.call(zoomables, function (img) {
+      var link = img.closest("a");
+      if (link && /\.(webp|png|jpe?g)$/i.test(link.getAttribute("href") || "")) {
+        // A link straight to the image file: show it enlarged instead of leaving the page.
+        link.setAttribute("aria-label", "Enlarge image" + (img.alt ? ": " + img.alt : ""));
+        link.addEventListener("click", function (e) { e.preventDefault(); opener = link; open(img, link); });
+        img.classList.add("zoomable");
+        return;
+      }
+      if (link || !img.alt) return;
+      img.classList.add("zoomable");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image" + (img.alt ? ": " + img.alt : ""));
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+      });
+    });
+  }
 })();
