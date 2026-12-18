@@ -17,7 +17,7 @@
   --pink: #E07BB8;
   --ink: #1D1622;
   --text: #4F4955;
-  --muted: #7A7480;
+  --muted: #655F6B;
   --line: #ECE6EC;
   --tint: #F8F3F7;
   --tint-2: #F1E6EE;
@@ -302,3 +302,57 @@ a { color: inherit; text-underline-offset: 0.2em; }
 /* Quick View sits on light screenshots, so it needs a solid plum fill */
 .cs-media .quick { background: var(--plum); color: var(--white); box-shadow: 0 6px 18px rgba(28, 10, 30, 0.3); }
 .cs-media .quick:hover { background: var(--plum-hover); }
+
+/* ---------- UX improvements ---------- */
+
+/* Comfortable tap targets (44px) for small text links */
+.more, .card .btn, .sample-card .btn, .back, .f-links a, .wordmark, .embed-link a { min-height: 44px; display: inline-flex; align-items: center; }
+.f-links li + li { margin-top: 0.15rem; }
+.back { margin-bottom: 1.25rem; }
+
+/* Whole card is clickable; the title or button link covers it */
+.work, .card, .sample-card { position: relative; }
+.work h3 a::after, .card .btn::after, .sample-card .btn::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.work .more { position: relative; z-index: 2; }
+.work:hover h3 a, .card:hover h3 { color: var(--plum); }
+.work:hover .work-img img, .card:hover .card-media img { transform: scale(1.04); }
+.work:has(a:focus-visible), .card:has(a:focus-visible) { outline: 3px solid var(--pink); outline-offset: 8px; border-radius: 6px; }
+.work a:focus-visible, .card a:focus-visible { outline: none; }
+
+/* Results at a glance (case studies) */
+.glance { background: var(--tint); padding: 0.5rem 0 2.75rem; border-bottom: 1px solid var(--line); }
+.glance-title { margin: 0 0 1.25rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plum-deep); }
+.glance-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.glance-list li { background: var(--white); border-radius: var(--radius); border-top: 4px solid var(--plum); padding: 1.15rem 1.25rem 1.25rem; box-shadow: 0 1px 2px rgba(28, 10, 30, 0.06); }
+.g-num { display: block; font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem); line-height: 1.1; font-weight: 700; color: var(--plum); white-space: nowrap; }
+.g-lbl { display: block; margin-top: 0.4rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.g-note { display: block; margin-top: 0.2rem; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.glance + .section.tinted { padding-top: clamp(3rem, 6vw, 4.5rem); }
+
+/* Previous / next navigation at the end of case studies and samples */
+.pager { border-top: 1px solid var(--line); padding: 2.25rem 0; background: var(--white); }
+.pager-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: stretch; }
+.pager-all { align-self: center; }
+.pager-link { justify-content: center; }
+.pager-link { display: flex; flex-direction: column; gap: 0.3rem; min-height: 44px; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); transition: border-color .2s, background-color .2s; }
+.pager-link:hover { border-color: var(--plum); background: var(--tint); }
+.pager-link.next { text-align: right; align-items: flex-end; }
+.pager-dir { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--plum); }
+.pager-dir svg { width: 1em; height: 1em; }
+.pager-title { font-weight: 600; line-height: 1.35; }
+.pager-all { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.pager-all:hover { color: var(--plum); text-decoration: underline; }
+@media (max-width: 40rem) {
+  .pager-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .pager-link.next { text-align: left; align-items: flex-start; }
+  .pager-all { order: 3; justify-content: center; }
+}
+
+/* Keyboard-scrollable tables */
+.table-scroll:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+/* Phones can't show PDFs inside the page: show a clear button instead */
+@media (max-width: 40rem) {
+  .embed:has(> iframe[src$=".pdf"]) { display: none; }
+  .embed:has(> iframe[src$=".pdf"]) + .embed-link a { padding: 0.8rem 1.4rem; border-radius: 4px; background: var(--plum); color: var(--white); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+}
