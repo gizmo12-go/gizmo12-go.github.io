@@ -73,7 +73,7 @@
   });
 
   // Click-to-enlarge for screenshots and diagrams on case study and sample pages.
-  var zoomables = document.querySelectorAll(".cs-media img, .prose img, .gallery img, .course-thumb img");
+  var zoomables = document.querySelectorAll(".cs-media img, .prose img, .gallery img, .course-thumb img, .doc-page img, .doc-single img");
   if (zoomables.length && typeof HTMLDialogElement === "function") {
     var dlg = document.createElement("dialog");
     dlg.className = "lightbox";
@@ -113,4 +113,31 @@
       });
     });
   }
+
+  // Document viewers: Previous / Next buttons, page counter, arrow keys.
+  Array.prototype.forEach.call(document.querySelectorAll(".doc-viewer"), function (v) {
+    var track = v.querySelector(".doc-track"), pages = track.children, n = pages.length;
+    var prev = v.querySelector(".doc-prev"), next = v.querySelector(".doc-next"), num = v.querySelector(".doc-count b");
+    var step = function () { return n > 1 ? pages[1].offsetLeft - pages[0].offsetLeft : track.clientWidth; };
+    var current = function () { return Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / step()))); };
+    var idx = 0, moving = false, t = null;
+    var show = function (i) { num.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === n - 1; };
+    // Keep our own page index so quick repeated presses each move one page.
+    var go = function (i) {
+      idx = Math.max(0, Math.min(n - 1, i)); moving = true; show(idx);
+      track.scrollTo({ left: idx * step(), behavior: reduce ? "auto" : "smooth" });
+    };
+    var sync = function () { moving = false; idx = current(); show(idx); };
+    prev.addEventListener("click", function () { go(idx - 1); });
+    next.addEventListener("click", function () { go(idx + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(n - 1); }
+    });
+    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(sync, 120); }, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  });
 })();

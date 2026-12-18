@@ -421,3 +421,24 @@ img.zoomable:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px
 .cs-hero.compact .role-line { margin-top: 0.9rem !important; }
 .doc-cta { margin: 1.5rem 0 0.25rem !important; }
 .cs-media .quick { font-size: 0.8rem; }
+
+/* Document viewer: PDF pages as images, flipped sideways */
+.doc-viewer { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--tint-2); min-width: 0; }
+.doc-track { margin: 0; padding: 1.25rem 0; display: flex; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; }
+.doc-track:focus-visible { outline: 3px solid var(--pink); outline-offset: -3px; }
+.doc-page { margin: 0; flex: 0 0 100%; min-width: 0; display: flex; justify-content: center; align-items: flex-start; scroll-snap-align: center; }
+.doc-page img { display: block; width: auto; height: auto; max-width: calc(100% - 2rem); max-height: min(72vh, 48rem); background: var(--white); border-radius: 2px; box-shadow: 0 1px 2px rgba(28, 10, 30, 0.12), 0 12px 32px -12px rgba(28, 10, 30, 0.35); }
+.doc-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.75rem; background: var(--white); border-top: 1px solid var(--line); }
+.doc-btn { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 1rem; border: 2px solid var(--plum); border-radius: 4px; background: var(--white); color: var(--plum); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color .2s, color .2s; }
+.doc-btn svg { width: 1.1em; height: 1.1em; }
+.doc-btn:hover:not(:disabled) { background: var(--plum); color: var(--white); }
+.doc-btn:disabled { opacity: 0.35; cursor: default; }
+.doc-count { font-size: 0.95rem; color: var(--muted); white-space: nowrap; }
+.doc-count b { color: var(--ink); }
+@media (max-width: 30rem) { .doc-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .doc-btn { padding: 0 0.85rem; } }
+.doc-single { margin: 0; }
+.doc-single-frame { max-height: min(80vh, 52rem); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.doc-single-frame:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.doc-single-frame img { display: block; width: 100%; height: auto; }
+.embed-link a { gap: 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .doc-track { scroll-behavior: auto; } }
